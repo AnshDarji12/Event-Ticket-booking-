@@ -1,0 +1,15 @@
+# Backend stack: Node.js + TypeScript + Express 5, Prisma ORM, PostgreSQL.
+
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+*.db
+*.db-journal
+*.sqlite
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
