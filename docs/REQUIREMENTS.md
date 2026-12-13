@@ -2,13 +2,11 @@
 
 Source: the assessment PDF ("TDD Kata: Event Ticket Booking System"). This file restates the
 functional requirements as acceptance criteria and maps each one to the endpoint(s) and tests
-that prove it. Bookings are confirmed immediately; online payment and email providers are out
-of scope.
+that prove it. FR-1 to FR-3 describe the core booking system; FR-4 is an optional assistant
+extension. Bookings are confirmed immediately; online payment and email providers are out of
+scope.
 
 ## 1. Functional requirements
-
-The assessment requirements below are separate from the additional Gemini event-assistant
-feature, which is listed as FR-4.
 
 ### FR-1 Authentication
 - FR-1.1 Users can register with name, email, password → account stored with hashed password, role `USER`.

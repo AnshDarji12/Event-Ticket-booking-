@@ -42,7 +42,8 @@ event-ticket-booking/
 │   ├── prisma/
 │   │   ├── schema.prisma            ← data model: User, Event, Booking
 │   │   ├── migrations/…/migration.sql ← initial schema and forward migration history
-│   │   └── seed.ts                  ← demo admin + user + 18 sample events
+│   │   ├── seed.ts                  ← demo accounts + 18 curated and 82 generated events
+│   │   └── seed-events.ts           ← generates the additional 82 varied upcoming events
 │   │
 │   ├── src/                         ← application source (strict TypeScript)
 │   │   ├── config/
