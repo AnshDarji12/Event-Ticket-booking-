@@ -27,12 +27,17 @@ jobs:
       RAILWAY_API_SERVICE_ID: ${{ vars.RAILWAY_API_SERVICE_ID }}
       RAILWAY_FRONTEND_SERVICE_ID: ${{ vars.RAILWAY_FRONTEND_SERVICE_ID }}
     steps:
-      - name: Initialize SHA-256 checkout
-        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
-
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Checkout tested SHA-256 commit
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+          CHECKOUT_REF: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)"
+          git -C "$GITHUB_WORKSPACE" -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" fetch --no-tags --depth=1 origin "$CHECKOUT_REF"
+          git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
+        working-directory: ${{ github.workspace }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -73,12 +78,17 @@ jobs:
       RAILWAY_FRONTEND_SERVICE_ID: ${{ vars.RAILWAY_FRONTEND_SERVICE_ID }}
       RAILWAY_PRODUCTION_FRONTEND_URL: ${{ vars.RAILWAY_PRODUCTION_FRONTEND_URL }}
     steps:
-      - name: Initialize SHA-256 checkout
-        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
-
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Checkout tested SHA-256 commit
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+          CHECKOUT_REF: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          git init --object-format=sha256 "$GITHUB_WORKSPACE"
+          git -C "$GITHUB_WORKSPACE" remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)"
+          git -C "$GITHUB_WORKSPACE" -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" fetch --no-tags --depth=1 origin "$CHECKOUT_REF"
+          git -C "$GITHUB_WORKSPACE" checkout --detach FETCH_HEAD
+        working-directory: ${{ github.workspace }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
