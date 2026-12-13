@@ -1,3 +1,6 @@
+@tailwind base;
+@tailwind components;
+
 :root {
   font-family: Inter, 'Segoe UI', sans-serif;
   color: #292532;
@@ -561,3 +564,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .assistant-welcome { padding: 15px; }
   .assistant-welcome h3 { font-size: 23px; }
 }
+
+@tailwind utilities;

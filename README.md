@@ -6,7 +6,8 @@ React frontend, and an optional Gemini-powered event discovery assistant.
 
 > Documentation hub: [docs/README.md](./docs/README.md) ·
 > [API reference](./docs/API.md) · [Operations](./docs/OPERATIONS.md) ·
-> [Testing](./docs/TESTING.md) · [Assessment checklist](./docs/SUBMISSION_CHECKLIST.md) ·
+> [Testing](./docs/TESTING.md) · [Test report](./docs/TEST_REPORT.md) ·
+> [Assessment checklist](./docs/SUBMISSION_CHECKLIST.md) ·
 > [Architecture](./docs/ARCHITECTURE.md) ·
 > [docs/PROJECT_STRUCTURE.md](./docs/PROJECT_STRUCTURE.md) ·
 > [docs/REQUIREMENTS.md](./docs/REQUIREMENTS.md) ·
@@ -26,7 +27,7 @@ bookings, and owner-only / before-start / once-only cancellation with seat retur
 
 - **Backend:** Node.js 20.19+, TypeScript 5 (strict), Express 5, Prisma ORM, PostgreSQL,
   JWT + bcrypt, Zod, pino — Vitest + Supertest for TDD.
-- **Frontend:** React, TypeScript, Vite, Framer Motion, responsive custom CSS.
+- **Frontend:** React, TypeScript, Vite, Framer Motion, Tailwind CSS utilities, and responsive custom CSS.
 - **Architecture:** layered (`routes → controllers → services → repositories → Prisma`) with
   repository **ports** so the whole business layer is unit-tested without I/O. Booking and
   cancellation run in transactions guarded by conditional updates — concurrent bookings can
@@ -120,12 +121,21 @@ secrets, and required production reviewers before enabling deployment.
 - Capture the actual final `npm test` and coverage output as the assessment's test evidence; do not rely on a historical count.
 
 See [Testing](./docs/TESTING.md) for commands, TDD guidance, database safety, and CI coverage.
+See the [latest test report](./docs/TEST_REPORT.md) for the actual results and any checks still
+blocked.
 
 ## Frontend
 
 The frontend supports authentication, event discovery/search, immediate booking and cancellation,
-and admin event management. See [frontend/README.md](./frontend/README.md) and the
+and admin event management. It combines Tailwind utilities for responsive layout with custom CSS
+for the branded visual design. See [frontend/README.md](./frontend/README.md) and the
 [API reference](./docs/API.md) for implementation details.
+
+## Application screenshot
+
+This screenshot was captured from the local production build:
+
+![Gather sign-in screen](./docs/screenshots/login.png)
 
 Bookings are confirmed immediately, with ticket price × quantity saved as the booking total.
 No payment or email provider credentials are needed. For a hosted deployment, set

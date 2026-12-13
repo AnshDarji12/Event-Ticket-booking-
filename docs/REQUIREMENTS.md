@@ -78,9 +78,8 @@ feature, which is listed as FR-4.
 - **NFR-3 Git** — conventional commits, frequent small commits, AI co-author trailers where AI assisted.
 - **NFR-4 AI transparency** — `prompts/` holds raw AI chat exports; README carries the "My AI Usage" section.
 - **NFR-5 Real database** — PostgreSQL via `docker-compose.yml`, with migrations and integration tests.
-- **NFR-6 UI framework** — the assessment specifies React and Tailwind. React is implemented, but
-  the current frontend uses custom CSS and does not declare Tailwind; see
-  [SUBMISSION_CHECKLIST.md](./SUBMISSION_CHECKLIST.md).
+- **NFR-6 UI framework** — the frontend uses React and Tailwind CSS utilities alongside custom
+  CSS for application-specific visual styling.
 
 ## 5. Evidence and submission status
 

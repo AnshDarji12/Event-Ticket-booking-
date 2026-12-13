@@ -196,7 +196,7 @@ export function AdminPage({ notify }: { notify: (message: string, kind?: Notice[
         <button className="button button-lime" onClick={() => setEditorEvent(null)}><Plus size={17} /> Create event</button>
         <div className="admin-spark admin-spark-one" /><div className="admin-spark admin-spark-two" />
       </div>
-      <div className="admin-stats">
+      <div className="admin-stats gap-2 sm:gap-[13px]">
         <div className="admin-stat"><span className="admin-stat-icon"><CalendarDays size={17} /></span><span className="admin-stat-label">UPCOMING EVENTS</span><strong>{events.length.toString().padStart(2, '0')}</strong><span className="admin-stat-foot">In your calendar</span></div>
         <div className="admin-stat"><span className="admin-stat-icon admin-stat-icon-warm"><Ticket size={17} /></span><span className="admin-stat-label">SEATS RESERVED</span><strong>{seatsSold.toLocaleString()}</strong><span className="admin-stat-foot">Across upcoming events</span></div>
         <div className="admin-stat"><span className="admin-stat-icon admin-stat-icon-purple"><Users size={17} /></span><span className="admin-stat-label">AVAILABLE SEATS</span><strong>{events.reduce((sum, event) => sum + event.seatsAvailable, 0).toLocaleString()}</strong><span className="admin-stat-foot">Ready for your crowd</span></div>

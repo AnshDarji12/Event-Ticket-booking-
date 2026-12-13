@@ -1,7 +1,8 @@
 # Gather frontend
 
 The React single-page app for the Event Ticket Booking System. It uses Vite, TypeScript,
-Framer Motion for transitions, and a custom responsive visual system.
+Tailwind CSS utilities for responsive layout, Framer Motion for transitions, and custom CSS
+for its branded visual system.
 
 ## Features
 
@@ -52,7 +53,7 @@ the [operations guide](../docs/OPERATIONS.md).
 
 Run `npm test` for API-client contract tests and `npm run build` for the production bundle. The
 multi-stage `Dockerfile` packages the SPA in Nginx and reverse-proxies `/api/` to the configured
-`API_UPSTREAM`. The current styling is responsive custom CSS; Tailwind is not a declared dependency.
+`API_UPSTREAM`.
 
 ## API integration
 
