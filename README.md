@@ -6,7 +6,8 @@ React frontend, and an optional Gemini-powered event discovery assistant.
 
 > Documentation hub: [docs/README.md](./docs/README.md) ·
 > [API reference](./docs/API.md) · [Operations](./docs/OPERATIONS.md) ·
-> [Testing](./docs/TESTING.md) · [Test report](./docs/TEST_REPORT.md) ·
+> [Testing](./docs/TESTING.md) · [TDD evidence](./docs/TDD_EVIDENCE.md) ·
+> [Test report](./docs/TEST_REPORT.md) ·
 > [Assessment checklist](./docs/SUBMISSION_CHECKLIST.md) ·
 > [Architecture](./docs/ARCHITECTURE.md) ·
 > [Project structure](./docs/PROJECT_STRUCTURE.md) ·
@@ -168,6 +169,8 @@ secrets, and required production reviewers before enabling deployment.
 - Capture the actual final `npm test` and coverage output as the assessment's test evidence; do not rely on a historical count.
 
 See [Testing](./docs/TESTING.md) for commands, TDD guidance, database safety, and CI coverage.
+See [TDD evidence](./docs/TDD_EVIDENCE.md) for the behaviors covered by tests and the limits
+of what the available commit history can establish.
 See the [latest test report](./docs/TEST_REPORT.md) for the actual results and any checks still
 blocked.
 
@@ -178,11 +181,13 @@ and admin event management. It combines Tailwind utilities for responsive layout
 for the branded visual design. See [frontend/README.md](./frontend/README.md) and the
 [API reference](./docs/API.md) for implementation details.
 
-## Application screenshot
+## Application screenshots
 
-This screenshot was captured from the local production build:
+These genuine screenshots were captured from the running local application with seeded demo data:
 
 ![Gather sign-in screen](./docs/screenshots/login.png)
+![Event discovery with search and category filters](./docs/screenshots/events.png)
+![Admin event studio dashboard](./docs/screenshots/admin.png)
 
 Bookings are confirmed immediately, with ticket price × quantity saved as the booking total.
 No payment or email provider credentials are needed. For a hosted deployment, set

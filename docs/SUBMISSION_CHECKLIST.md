@@ -11,9 +11,8 @@ submission.
 - [x] Run backend lint, typecheck, build, Prisma validation, tests, and coverage; record the
       actual final output and date in [TEST_REPORT.md](./TEST_REPORT.md).
 - [ ] Build the frontend and test its responsive UI in the target browsers.
-- [ ] Add genuine screenshots of the final application to the repository and link them in the
-      README. The local production build's sign-in screenshot is currently at
-      `docs/screenshots/login.png`; add representative event-discovery and admin screenshots too.
+- [x] Add genuine sign-in, event-discovery, and admin screenshots to `docs/screenshots/` and link
+      them in the README.
 - [x] Use Tailwind CSS as required by the assessment. Tailwind utilities are configured alongside
       the existing custom CSS.
 
@@ -33,15 +32,14 @@ submission.
 - [x] Verify the repository is the required fresh repository and that its first commit meets the
       assessment's date requirement. The owner reports receiving the assessment on Dec 11, 2026;
       the repository's first commit is dated Dec 13, 2026.
-- [ ] Inspect the actual commit history for small, descriptive commits and evidence supporting
-      the Red–Green–Refactor claim. The current three-commit history does not show separate
-      red/green/refactor steps; do not claim that it does. Verify the initial commit's AI usage:
-      it has no AI co-author trailer.
+- [x] Inspect the actual commit history and document the test coverage and its limits in
+      [TDD_EVIDENCE.md](./TDD_EVIDENCE.md). The available history does not show separate
+      Red–Green–Refactor steps; do not claim that it proves test-first chronology.
 - [ ] Confirm every required file is committed and no `.env`, API key, database dump, generated
       build output, or private user data is included.
 - [ ] Provide the public repository URL or create and verify a Git bundle after committing all
-      work. The public repository exists, but the latest work is on
-      `feat/enterprise-tdd-pipeline`; `main` does not yet include it.
+      work. The application and CI fixes are on `main`; commit this screenshot and evidence update
+      before including it in the final submission.
 - [ ] If deploying, add the live URL and document the deployed environment. Deployment is
       optional in the assessment; do not imply this repository is live unless verified.
 
