@@ -9,9 +9,9 @@ React frontend, and an optional Gemini-powered event discovery assistant.
 > [Testing](./docs/TESTING.md) · [Test report](./docs/TEST_REPORT.md) ·
 > [Assessment checklist](./docs/SUBMISSION_CHECKLIST.md) ·
 > [Architecture](./docs/ARCHITECTURE.md) ·
-> [docs/PROJECT_STRUCTURE.md](./docs/PROJECT_STRUCTURE.md) ·
-> [docs/REQUIREMENTS.md](./docs/REQUIREMENTS.md) ·
-> [docs/architecture.excalidraw](./docs/architecture.excalidraw) (open in excalidraw.com)
+> [Project structure](./docs/PROJECT_STRUCTURE.md) ·
+> [Requirements](./docs/REQUIREMENTS.md) ·
+> [Editable architecture diagram](./docs/architecture.excalidraw) (open in Excalidraw)
 
 ## Project explanation
 
@@ -38,6 +38,53 @@ bookings, and owner-only / before-start / once-only cancellation with seat retur
   availability come from the API, not model-generated data. A booking proposal displays its
   quantity and total and is only booked after the user presses **Confirm booking**; the existing
   booking service still validates seats and creates the booking.
+
+## Architecture at a glance
+
+The browser talks only to the REST API; it never connects directly to PostgreSQL. The API keeps
+HTTP handling, business rules, and persistence in separate layers:
+
+```mermaid
+flowchart LR
+    UI["Browser<br/>React + TypeScript SPA<br/>User and Admin screens"]
+    PROXY["/api routing<br/>Vite in local development<br/>Nginx in container deployments"]
+    MW["Express API boundary<br/>CORS · security headers · rate limits<br/>JWT/RBAC · Zod validation"]
+    HTTP["Routes and controllers"]
+    SVC["Core services<br/>Auth · Events · Bookings"]
+    AS["AssistantService"]
+    PORTS["Repository ports<br/>Prisma adapters"]
+    DB[(PostgreSQL<br/>Users · Events · Bookings)]
+    GEMINI["Google Gemini<br/>Structured intent only"]
+
+    UI --> PROXY --> MW --> HTTP --> SVC --> PORTS --> DB
+    HTTP --> AS
+    AS <--> GEMINI
+    AS -->|"Search via EventService"| SVC
+```
+
+### How a booking request works
+
+1. The SPA sends a request to `/api`; Vite forwards it during local development, while Nginx
+   forwards it in the container deployment.
+2. The API authenticates the JWT, checks the user's role where required, and validates the input.
+3. `BookingService` applies the booking rules. The repository performs the seat check, decrement,
+   and booking creation atomically in PostgreSQL, preventing concurrent requests from overselling.
+4. The API returns the confirmed booking and updated availability to the SPA. Bookings are
+   immediate; this project does not process payments or send email.
+
+The optional assistant follows a separate safe path: Gemini interprets the user's request into
+structured intent, then the backend searches real events through `EventService`. Gemini does not
+read the database or create bookings. The SPA must ask the user to confirm a proposal, then calls
+the same booking endpoint used by the regular booking flow.
+
+Locally, Docker Compose runs PostgreSQL and the API; the Vite development server runs separately.
+In the container/Railway topology, Nginx serves the built SPA and proxies `/api` to the private API,
+which connects to PostgreSQL. The API's business services depend on repository interfaces rather
+than Express or Prisma, keeping business rules testable without HTTP or database I/O.
+
+For the detailed layer responsibilities, data model, API contract, security decisions, and
+editable diagram, see [Architecture](./docs/ARCHITECTURE.md) and
+[architecture.excalidraw](./docs/architecture.excalidraw).
 
 ## Quick start (local Docker + frontend)
 

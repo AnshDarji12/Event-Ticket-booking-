@@ -37,11 +37,12 @@ in the named Docker volume `pgdata`.
 
 ### Seed local demo data
 
-The seed script creates an admin, a regular user, and 18 sample events across all four
-categories in development. It is idempotent and only creates missing sample events; rerunning
-it does not refresh existing event dates or reset seats. Run it from the host with backend
-dependencies installed; the production API image does not include the TypeScript development
-runner used by the seed script.
+The seed script creates an admin, a regular user, and 100 upcoming events across all four
+categories in development: 18 curated examples plus 82 generated examples from
+`backend/prisma/seed-events.ts`. It is idempotent and only creates missing sample events;
+rerunning it does not refresh existing event dates or reset seats. Run it from the host with
+backend dependencies installed; the production API image does not include the TypeScript
+development runner used by the seed script.
 
 ```powershell
 Set-Location backend
