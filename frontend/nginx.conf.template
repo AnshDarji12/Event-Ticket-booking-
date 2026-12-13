@@ -4,8 +4,11 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off;
+
     location /api/ {
-        proxy_pass ${API_UPSTREAM};
+        set $api_upstream ${API_UPSTREAM};
+        proxy_pass $api_upstream;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;

@@ -4,6 +4,7 @@
  */
 import { PrismaClient } from '@prisma/client';
 import { hash } from 'bcryptjs';
+import { buildAdditionalSeedEvents } from './seed-events';
 
 const prisma = new PrismaClient();
 
@@ -16,6 +17,15 @@ function daysFromNow(days: number, hour = 19): Date {
 
 async function main(): Promise<void> {
   const isProduction = process.env.NODE_ENV === 'production';
+  const seedDemoEvents = process.env.SEED_DEMO_EVENTS === 'true';
+  if (
+    isProduction &&
+    seedDemoEvents &&
+    process.env.RAILWAY_ENVIRONMENT_NAME !== 'staging'
+  ) {
+    throw new Error('Demo events may only be seeded in the Railway staging environment');
+  }
+
   if (
     isProduction &&
     (!process.env.SEED_ADMIN_EMAIL ||
@@ -41,21 +51,23 @@ async function main(): Promise<void> {
     }
   });
 
-  if (isProduction) {
+  if (isProduction && !seedDemoEvents) {
     console.log(`Production admin created or retained: ${admin.email}`);
     return;
   }
 
-  await prisma.user.upsert({
-    where: { email: 'user@eventbooking.test' },
-    update: {},
-    create: {
-      name: 'Demo User',
-      email: 'user@eventbooking.test',
-      passwordHash: await hash('User@12345', 10),
-      role: 'USER'
-    }
-  });
+  if (!isProduction) {
+    await prisma.user.upsert({
+      where: { email: 'user@eventbooking.test' },
+      update: {},
+      create: {
+        name: 'Demo User',
+        email: 'user@eventbooking.test',
+        passwordHash: await hash('User@12345', 10),
+        role: 'USER'
+      }
+    });
+  }
 
   const events = [
     {
@@ -239,6 +251,7 @@ async function main(): Promise<void> {
       seatsAvailable: 160
     }
   ];
+  events.push(...buildAdditionalSeedEvents());
 
   for (const event of events) {
     await prisma.event.upsert({
@@ -252,7 +265,7 @@ async function main(): Promise<void> {
     });
   }
 
-  console.log(`Seed complete. Admin: ${admin.email} (password from SEED_ADMIN_PASSWORD)`);
+  console.log(`Seed complete. Admin: ${admin.email}; upcoming events processed: ${events.length}`);
 }
 
 main()

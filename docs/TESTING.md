@@ -71,6 +71,12 @@ The Docker Compose application database is named `event_ticket_booking`; the tes
 separate. Keep both names distinct. CI provisions a dedicated PostgreSQL service/database for
 tests.
 
+The idempotent demo seed creates 100 upcoming events. On Railway, demo events are only enabled
+when `SEED_DEMO_EVENTS=true` is set in the staging environment; the seed script refuses this mode
+in production. The API container runs this seed before startup only when the flag is enabled.
+Remove the flag after the staging seed deployment so later restarts don't reseed. Production
+seeding without that flag creates or retains only the configured admin.
+
 ## TDD workflow
 
 For behavior changes:

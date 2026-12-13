@@ -8,6 +8,7 @@ RUN npx prisma generate
 COPY tsconfig*.json ./
 COPY src ./src
 RUN npm run build
+RUN npx tsc --project tsconfig.seed.json
 
 # ---- Stage 2: lean runtime image ----
 FROM node:22-alpine
@@ -19,5 +20,5 @@ COPY prisma ./prisma
 RUN npm ci --omit=dev && npx prisma generate
 COPY --from=build /app/dist ./dist
 EXPOSE 4000
-# Apply pending migrations, then start the API.
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/server.js"]
+# Apply pending migrations, optionally seed staging demo data, then start the API.
+CMD ["sh", "-c", "npx prisma migrate deploy && if [ \"$SEED_DEMO_EVENTS\" = \"true\" ]; then node dist/prisma/seed.js; fi && node dist/server.js"]
