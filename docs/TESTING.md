@@ -107,3 +107,6 @@ are documented in [Operations](./OPERATIONS.md).
 
 No test count is fixed in this guide. Record the output of the final run you actually performed
 when preparing the assessment test report.
+
+See [TDD evidence](./TDD_EVIDENCE.md) for a behavior-to-test mapping, the recorded CI run, and
+the limitation that the available commit history does not prove test-first chronology.
