@@ -1,0 +1,70 @@
+// Prisma schema — Event Ticket Booking System.
+//
+// Provider notes:
+// PostgreSQL is the runtime database for local Docker, CI, and production.
+// Role/category/status remain validated string values; they can be promoted to
+// PostgreSQL enums in a future schema migration if stricter database-level constraints are required.
+//
+// Money is stored as integer cents (priceCents / totalPriceCents) to avoid floating-point
+// rounding errors; the API layer converts to/from decimal values.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("USER") // "USER" | "ADMIN"
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  bookings Booking[]
+}
+
+model Event {
+  id             String    @id @default(uuid())
+  eventCode      String    @unique // business key, must be globally unique
+  name           String
+  nameLower      String // normalized copy for case-insensitive search
+  venue          String
+  venueLower     String // normalized copy for case-insensitive search
+  category       String // "CONCERT" | "CONFERENCE" | "SPORTS" | "THEATRE"
+  startAt        DateTime
+  priceCents     Int
+  seatsTotal     Int
+  seatsAvailable Int
+  archivedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  bookings Booking[]
+
+  @@index([startAt])
+  @@index([category])
+  @@index([archivedAt, startAt])
+}
+
+model Booking {
+  id              String    @id @default(uuid())
+  userId          String
+  eventId         String
+  tickets         Int
+  totalPriceCents Int // ticket price at booking time * tickets (immutable snapshot)
+  status          String    @default("CONFIRMED") // "CONFIRMED" | "CANCELLED"
+  bookedAt        DateTime  @default(now())
+  cancelledAt     DateTime?
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([eventId])
+}
