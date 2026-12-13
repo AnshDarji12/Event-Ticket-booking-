@@ -27,6 +27,9 @@ jobs:
       RAILWAY_API_SERVICE_ID: ${{ vars.RAILWAY_API_SERVICE_ID }}
       RAILWAY_FRONTEND_SERVICE_ID: ${{ vars.RAILWAY_FRONTEND_SERVICE_ID }}
     steps:
+      - name: Initialize SHA-256 checkout
+        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
+
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
@@ -70,6 +73,9 @@ jobs:
       RAILWAY_FRONTEND_SERVICE_ID: ${{ vars.RAILWAY_FRONTEND_SERVICE_ID }}
       RAILWAY_PRODUCTION_FRONTEND_URL: ${{ vars.RAILWAY_PRODUCTION_FRONTEND_URL }}
     steps:
+      - name: Initialize SHA-256 checkout
+        run: git init --object-format=sha256 "$GITHUB_WORKSPACE"
+
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
