@@ -85,7 +85,14 @@ export const searchQuerySchema = listQuerySchema.extend({
   to: optionalDate,
   minPrice: optionalPrice,
   maxPrice: optionalPrice
-});
+}).refine(
+  (query) =>
+    query.minPrice === undefined || query.maxPrice === undefined || query.minPrice <= query.maxPrice,
+  {
+    path: ['maxPrice'],
+    message: 'maxPrice must be greater than or equal to minPrice'
+  }
+);
 
 export const addSeatsSchema = z.object({
   seats: z

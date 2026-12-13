@@ -30,15 +30,33 @@ test layers, local commands, and the dedicated-database safety warning.
 These results show that the tested behaviors pass in the recorded runs. A passing test run does
 not establish when its tests were authored relative to the implementation.
 
-## Commit-history limitation
+## Focused TDD example added on this branch
+
+This example demonstrates TDD for one new validation rule only: event-search queries reject a
+minimum ticket price greater than the maximum, while equal bounds remain valid.
+
+1. **Red — `c00ae73` (`test: reject reversed event search price ranges`)**: added
+   `backend/tests/unit/event.schema.test.ts` before the validation rule. Running
+   `npm run test:unit -- tests/unit/event.schema.test.ts` failed because the schema accepted
+   `minPrice=100` with `maxPrice=99.99` (`expected true to be false`).
+2. **Green — `d03c071` (`fix: reject reversed event search price ranges`)**: added a Zod
+   cross-field refinement to `searchQuerySchema`. The same targeted command passed: 1 test passed.
+3. **Refactor review**: reviewed the small predicate and kept it inline as the simplest
+   implementation; no additional refactor or separate refactor commit was justified. After the
+   implementation, `npm run test:unit` passed all 47 tests, and backend `npm run typecheck` and
+   `npm run lint` passed.
+
+This is honest Red/Green evidence for the price-range validation change. It does not prove that
+the rest of the original project was developed test-first.
+
+## Original feature-history limitation
 
 The available feature history contains the main implementation in a broad feature commit, followed
 by seed-data and documentation/styling commits. It does not contain a clear sequence of a failing
 test, a minimal passing implementation, and a later refactor for each behavior. Therefore, the
-history must not be presented as proof of a distinct Red–Green–Refactor sequence. The current
-tests and CI results are valid behavior and regression evidence, but they cannot reconstruct
-missing historical test-first evidence.
+original feature history must not be presented as proof of a distinct Red–Green–Refactor sequence.
+The current tests and CI results are valid behavior and regression evidence, but they cannot
+reconstruct missing historical test-first evidence.
 
-For future changes, preserve that evidence prospectively: commit a focused failing test, record
-the passing implementation, and keep any refactor separate and green. Do not rewrite or fabricate
-past history to imply that this process occurred.
+For future changes, preserve evidence prospectively and do not rewrite or fabricate past history to
+imply that TDD occurred.
